@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BurguerDash | Pedido Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Burguer<span>Dash</span></h1>
+        <p>🍔 Peça agora e receba em casa!</p>
+    </header>
+
+    <nav class="categories">
+        <button class="category-btn active" data-filter="todos">Todos</button>
+        <button class="category-btn" data-filter="hamburguer">Hambúrgueres</button>
+        <button class="category-btn" data-filter="combo">Combos</button>
+        <button class="category-btn" data-filter="bebida">Bebidas</button>
+    </nav>
+
+    <main class="menu-grid">
+        <div class="card" data-category="hamburguer">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=300" alt="Burger">
+            <div class="card-info">
+                <h3>Monster Burger</h3>
+                <p>Blend 180g, cheddar, bacon e cebola caramelizada.</p>
+                <div class="card-footer">
+                    <span class="price">R$ 35,00</span>
+                    <button class="btn-add">Adicionar +</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-category="hamburguer">
+            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=300" alt="Burger">
+            <div class="card-info">
+                <h3>Classic Cheese</h3>
+                <p>Pão artesanal, blend 160g e muito queijo.</p>
+                <div class="card-footer">
+                    <span class="price">R$ 28,00</span>
+                    <button class="btn-add">Adicionar +</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-category="combo">
+            <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?q=80&w=300" alt="Combo">
+            <div class="card-info">
+                <h3>Combo Casal</h3>
+                <p>2 Burgers + Batata Grande + Bebida 1.5L.</p>
+                <div class="card-footer">
+                    <span class="price">R$ 75,00</span>
+                    <button class="btn-add">Adicionar +</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-category="bebida">
+            <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?q=80&w=300" alt="Coca">
+            <div class="card-info">
+                <h3>Coca-Cola Lata</h3>
+                <p>Gelada - 330ml</p>
+                <div class="card-footer">
+                    <span class="price">R$ 6,00</span>
+                    <button class="btn-add">Adicionar +</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>O Meu Pedido</h2>
+                <button id="close-modal">&times;</button>
+            </div>
+            
+            <div id="cart-items-list"></div>
+
+            <div class="form-section">
+                <label>O Seu Nome:</label>
+                <input type="text" id="user-name" placeholder="Nome Completo">
+                
+                <label>Telemóvel / WhatsApp:</label>
+                <input type="tel" id="user-phone" placeholder="(00) 00000-0000">
+
+                <label>Como deseja receber?</label>
+                <select id="delivery-type">
+                    <option value="Entrega">Entrega ao Domicílio</option>
+                    <option value="Retirada">Retirar no Local</option>
+                </select>
+
+                <div id="address-wrapper">
+                    <label>Morada de Entrega:</label>
+                    <input type="text" id="address" placeholder="Rua, número e Bairro">
+                </div>
+
+                <label>Forma de Pagamento:</label>
+                <select id="payment-method">
+                    <option value="Cartão">Cartão (Maquininha)</option>
+                    <option value="MB Way / Pix"> Pix</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                </select>
+
+                <div id="change-wrapper" style="display: none;">
+                    <label>Troco para quanto?</label>
+                    <input type="number" id="change-value" placeholder="Ex: 50">
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="total-row">
+                    <span>Total:</span>
+                    <span id="modal-total-value">R$ 0,00</span>
+                </div>
+                <button id="send-whatsapp">Finalizar no WhatsApp 📱</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <button class="btn-cart">
+            <span>🛒 <span id="cart-count">0</span> itens</span>
+            <span>R$ <span id="cart-total">0,00</span></span>
+        </button>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

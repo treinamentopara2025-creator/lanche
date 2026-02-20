@@ -1,0 +1,72 @@
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body { background-color: #f8f9fa; padding-bottom: 100px; }
+
+header {
+    background: #d90429; color: white;
+    padding: 25px 20px; text-align: center;
+    border-radius: 0 0 20px 20px;
+}
+header h1 span { color: #ffb703; }
+
+.categories {
+    display: flex; overflow-x: auto;
+    padding: 15px; gap: 10px;
+    background: #fff; position: sticky; top: 0; z-index: 10;
+}
+.categories::-webkit-scrollbar { display: none; }
+.category-btn {
+    padding: 8px 18px; border-radius: 50px; border: 1px solid #ddd;
+    background: white; white-space: nowrap; font-weight: bold; color: #555;
+}
+.category-btn.active { background: #ef233c; color: white; border-color: #ef233c; }
+
+.menu-grid { padding: 10px 15px; display: flex; flex-direction: column; gap: 15px; }
+.card {
+    background: white; border-radius: 12px; display: flex;
+    height: 120px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.card.hidden { display: none; }
+.card img { width: 110px; object-fit: cover; }
+.card-info { padding: 10px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.card-info h3 { font-size: 0.95rem; }
+.card-info p { font-size: 0.7rem; color: #666; }
+.price { font-weight: 800; color: #2b2d42; }
+.btn-add { background: #ef233c; color: white; border: none; padding: 6px 10px; border-radius: 6px; font-weight: bold; }
+
+/* Modal */
+.modal {
+    display: none; position: fixed; z-index: 1000;
+    left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8);
+}
+.modal-content {
+    background: white; margin: 5% auto; width: 95%; max-width: 450px;
+    border-radius: 20px; padding: 20px; max-height: 90vh; overflow-y: auto;
+}
+.modal-header { display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+#close-modal { background: none; border: none; font-size: 2rem; color: #999; }
+
+.form-section { margin-top: 15px; padding: 12px; background: #f8f9fa; border-radius: 10px; }
+.form-section label { display: block; font-size: 0.75rem; font-weight: bold; margin: 8px 0 4px; }
+.form-section input, .form-section select {
+    width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ddd; font-size: 0.9rem;
+}
+
+.cart-item { display: flex; justify-content: space-between; margin-bottom: 10px; background: #fff; padding: 8px; border-radius: 5px; }
+.btn-remove { background: #ff4d4d; color: white; border: none; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; }
+
+.total-row { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.2rem; padding: 15px 0; }
+#send-whatsapp { width: 100%; background: #25d366; color: white; border: none; padding: 15px; border-radius: 12px; font-weight: bold; }
+
+footer {
+    position: fixed; bottom: 0; width: 100%;
+    padding: 15px; background: white; box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+}
+.btn-cart {
+    width: 100%; background: #2b2d42; color: white; border: none;
+    padding: 16px; border-radius: 12px; display: flex; justify-content: space-between; font-weight: bold;
+}
